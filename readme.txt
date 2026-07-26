@@ -1,48 +1,45 @@
 === Service Booking Pro ===
-Contributors: freihat1993
-Tags: booking, services, appointment, wizard, quote
+Contributors: mfreihat
+Tags: booking, quote, services, multi-step form, pricing
 Requires at least: 6.0
-Tested up to: 6.7
-Requires PHP: 7.4
-Stable tag: 1.0.0
+Tested up to: 6.8
+Requires PHP: 8.0
+Stable tag: 2.11.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Multi-step service booking wizard with packages, extra services, discounts, and dynamic forms.
+Multi-step booking/quote form with service categories, bundles, extras, pricing periods, an admin panel and email notifications.
 
 == Description ==
 
-Service Booking Pro provides a professional multi-step booking wizard via shortcode `[service_booking_pro]`.
+Service Booking Pro renders a multi-step booking / quote form via the `[service_booking_pro]` shortcode.
 
-Features include:
-* Service categories with tabs
-* Optional packages per category
-* Extra services with checkbox and quantity types
-* AJAX-powered pricing and discounts
-* Dynamic form builder
-* Email notifications
-* Admin submissions management with CSV/Excel export
-* REST API ready
-* RTL support and mobile responsive design
+* Service categories with sub-categories, package groups and bundles
+* Extra services with checkbox / quantity types and one-off, monthly or annual pricing
+* Live selection sidebar and order summary
+* Optional discount flow (quote vs. discount submissions)
+* Admin panel: categories builder, form builder, design (colors/fonts), currencies, email templates, reCAPTCHA v2
+* Submissions stored in a custom table with an admin list and detail view
+* Client + admin HTML email notifications with merge tags
+* Shadow-DOM frontend so theme CSS cannot break the form
+* All prices are re-verified server-side on submission — client-sent totals are never trusted
 
 == Installation ==
 
-1. Upload the `service-booking-pro` folder to `/wp-content/plugins/`
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Configure settings under **Service Booking Pro → Settings**
-4. Add `[service_booking_pro]` to any page
-
-== Frequently Asked Questions ==
-
-= What shortcode do I use? =
-
-`[service_booking_pro]`
-
-= Does it support RTL? =
-
-Yes. The frontend automatically adapts when WordPress RTL mode is active.
+1. Upload the plugin zip via Plugins → Add New → Upload Plugin.
+2. Activate it.
+3. Open Service Booking Pro → Settings, configure categories (or load the demo data), then place `[service_booking_pro]` on any page.
 
 == Changelog ==
 
-= 1.0.0 =
-* Initial release
+= 2.11.5 =
+* Security: server-side re-computation of all prices, totals and discounts from saved settings; client-sent amounts are ignored.
+* Fix: double unslash corrupted submissions containing quotes.
+* Fix: stale CSRF nonce on page-cached sites — a fresh nonce is now fetched with the live config.
+* Security: settings tab include allowlist; strict hex validation for design colors; icon class whitelisting in the frontend renderer.
+* Change: Font Awesome now served from the bundled copy instead of a third-party CDN.
+* Added: uninstall.php (drops table, options and transients on delete), readme.txt, languages template.
+* Fixed plugin header: requires PHP 8.0.
+
+= 2.11.4 =
+* Feature build: sub-categories, bundles, monthly/annual pricing, shadow-DOM frontend, unified tab save.
